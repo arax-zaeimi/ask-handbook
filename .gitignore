@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Terraform: state and plan files can contain secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# React
+node_modules/
+dist/
+
+# Downloaded handbook pages
+data/
+
+# Private notes for Claude Code
+CLAUDE.local.md
