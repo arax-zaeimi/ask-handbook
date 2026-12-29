@@ -15,3 +15,5 @@ Commands used while building this project, in the order they came up. Run them i
 | `git add <file>` | Stages one file by name for the next commit |
 | `git commit -m "message"` | Saves the staged changes as a commit |
 | `git log --oneline` | Lists commits, one per line |
+| `git push -u origin session-1` | Uploads the branch to GitHub and remembers where to push next |
+| `gh pr create` | Opens a pull request from the current branch |
