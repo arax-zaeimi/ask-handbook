@@ -28,3 +28,15 @@ Commands used while building this project, in the order they came up. Run them i
 | `az login --tenant <tenant-id>` | Signs in to one directory. Use it when sign-in fails asking for multi-factor authentication |
 | `az account show` | Shows the subscription the CLI is using |
 | `az group list -o table` | Lists resource groups in the subscription |
+| `git switch main` then `git pull --ff-only` | After a merge, moves to `main` and downloads the merged work |
+
+## Session 1: Foundry resource
+
+| Command | What it does |
+| --- | --- |
+| `az group create --name rg-ask-handbook --location canadaeast` | Creates the resource group that holds the project's Azure resources |
+| `az cognitiveservices account create --name <resource-name> --resource-group rg-ask-handbook --location canadaeast --kind AIServices --sku S0 --custom-domain <resource-name> --assign-identity --allow-project-management true` | Creates the Foundry resource |
+| `az cognitiveservices account project create --name <resource-name> --resource-group rg-ask-handbook --project-name ask-handbook --location canadaeast` | Creates a Foundry project inside the resource |
+| `az cognitiveservices account deployment create --name <resource-name> --resource-group rg-ask-handbook --deployment-name gpt-5.6-luna --model-name gpt-5.6-luna --model-version 2026-07-09 --model-format OpenAI --sku-name GlobalStandard --sku-capacity 50` | Deploys the chat model, limited to about 50,000 tokens a minute |
+| `az cognitiveservices account deployment create --name <resource-name> --resource-group rg-ask-handbook --deployment-name text-embedding-3-small --model-name text-embedding-3-small --model-version 1 --model-format OpenAI --sku-name GlobalStandard --sku-capacity 100` | Deploys the embedding model |
+| `az cognitiveservices account deployment list --name <resource-name> --resource-group rg-ask-handbook -o table` | Lists the model deployments |
