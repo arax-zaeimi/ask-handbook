@@ -9,12 +9,15 @@ An internal knowledge assistant: ask a question in plain English and get an answ
 - Combine keyword and vector search, then rerank the results
 - Cite its sources, and refuse when the evidence is weak
 - Show people only the documents they may see (with made-up access rules, as the handbook is public)
+- Answer multi-step questions with a LangGraph agent, and offer its tools through an MCP server
 - Follow changes to the handbook without a full rebuild
 - Let an admin switch the AI engine and model
 - Block a release when answer quality drops
 
 ## Planned stack
 
-Python, LangChain, FastAPI, Postgres with pgvector, React with shadcn/ui, AWS (Bedrock, ECS Fargate, SQS, Cognito, CloudFront), Terraform, GitHub Actions, LangSmith and OpenTelemetry.
+Python, LangChain, LangGraph, MCP, FastAPI, Postgres with pgvector, React with shadcn/ui, Azure (Azure OpenAI in Microsoft Foundry, AI Search, Container Apps, Functions, Service Bus, Entra ID), Terraform, GitHub Actions, LangSmith and OpenTelemetry.
+
+An optional later stage moves the same app to AWS (Bedrock, ECS Fargate, Lambda, SQS, Cognito, CloudFront).
 
 This is a personal learning project. It is not affiliated with GitLab.
