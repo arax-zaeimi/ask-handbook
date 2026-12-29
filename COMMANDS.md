@@ -17,3 +17,14 @@ Commands used while building this project, in the order they came up. Run them i
 | `git log --oneline` | Lists commits, one per line |
 | `git push -u origin session-1` | Uploads the branch to GitHub and remembers where to push next |
 | `gh pr create` | Opens a pull request from the current branch |
+
+## Session 1: Azure setup
+
+| Command | What it does |
+| --- | --- |
+| `winget install --exact --id Microsoft.AzureCLI` | Installs the Azure CLI (`az`). Restart VS Code afterwards |
+| `az version` | Shows the installed Azure CLI version |
+| `az login` | Signs in to Azure through a browser or Windows sign-in window |
+| `az login --tenant <tenant-id>` | Signs in to one directory. Use it when sign-in fails asking for multi-factor authentication |
+| `az account show` | Shows the subscription the CLI is using |
+| `az group list -o table` | Lists resource groups in the subscription |
