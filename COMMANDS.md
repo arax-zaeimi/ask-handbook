@@ -12,3 +12,6 @@ Commands used while building this project, in the order they came up. Run them i
 | `uv run ask-handbook` | Syncs `.venv` and `uv.lock`, then runs the `ask-handbook` script from `pyproject.toml` |
 | `uv sync` | Rebuilds `.venv` to match `uv.lock`, for example after deleting it |
 | `git status` | Shows changed and untracked files |
+| `git add <file>` | Stages one file by name for the next commit |
+| `git commit -m "message"` | Saves the staged changes as a commit |
+| `git log --oneline` | Lists commits, one per line |
