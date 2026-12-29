@@ -1,0 +1,14 @@
+# Commands
+
+Commands used while building this project, in the order they came up. Run them in PowerShell from the repo root.
+
+## Session 1: project setup
+
+| Command | What it does |
+| --- | --- |
+| `git switch -c session-1` | Creates a branch named `session-1` and switches to it |
+| `uv --version` | Shows the installed uv version |
+| `uv init --package` | Creates a packaged project: `pyproject.toml`, `.python-version` and `src/ask_handbook/` |
+| `uv run ask-handbook` | Syncs `.venv` and `uv.lock`, then runs the `ask-handbook` script from `pyproject.toml` |
+| `uv sync` | Rebuilds `.venv` to match `uv.lock`, for example after deleting it |
+| `git status` | Shows changed and untracked files |
