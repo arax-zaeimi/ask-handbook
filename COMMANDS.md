@@ -40,3 +40,25 @@ Commands used while building this project, in the order they came up. Run them i
 | `az cognitiveservices account deployment create --name <resource-name> --resource-group rg-ask-handbook --deployment-name gpt-5.6-luna --model-name gpt-5.6-luna --model-version 2026-07-09 --model-format OpenAI --sku-name GlobalStandard --sku-capacity 50` | Deploys the chat model, limited to about 50,000 tokens a minute |
 | `az cognitiveservices account deployment create --name <resource-name> --resource-group rg-ask-handbook --deployment-name text-embedding-3-small --model-name text-embedding-3-small --model-version 1 --model-format OpenAI --sku-name GlobalStandard --sku-capacity 100` | Deploys the embedding model |
 | `az cognitiveservices account deployment list --name <resource-name> --resource-group rg-ask-handbook -o table` | Lists the model deployments |
+
+## Session 1: permission to call the models
+
+| Command | What it does |
+| --- | --- |
+| `$me = az ad signed-in-user show --query id -o tsv` | Stores your user's object ID in a PowerShell variable |
+| `$scope = az cognitiveservices account show --name <resource-name> --resource-group rg-ask-handbook --query id -o tsv` | Stores the Foundry resource's full ID |
+| `az role assignment create --assignee-object-id $me --assignee-principal-type User --role "Cognitive Services OpenAI User" --scope $scope` | Lets your user call the models on that one resource |
+
+## Session 1: packages
+
+| Command | What it does |
+| --- | --- |
+| `uv add langchain-openai azure-identity` | Adds packages to `pyproject.toml`, locks the exact versions in `uv.lock` and installs them |
+| `uv tree` | Shows which package pulled in which |
+
+## Session 1: call the models
+
+| Command | What it does |
+| --- | --- |
+| `$env:AZURE_OPENAI_ENDPOINT = "https://<resource-name>.openai.azure.com/openai/v1/"` | Sets the endpoint for this terminal only |
+| `uv run python -m ask_handbook.models` | Runs the `models` module of the package |
